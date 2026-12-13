@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fresh Food</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="logo">
+
+        <div class="logo-icon">◐</div>
+
+        <div>
+            <h2>FRESH FOOD</h2>
+            <span>Nâng tầm chất lượng, gìn giữ vị tươi</span>
+        </div>
+
+    </div>
+
+
+    <nav class="navbar">
+
+        <a href="#home">Trang chủ</a>
+
+        <a href="#categories">Danh mục</a>
+
+        <a href="#products">Sản phẩm</a>
+
+        <a href="#about">Giới thiệu</a>
+
+    </nav>
+
+
+    <div class="header-right">
+
+        <!-- TÀI KHOẢN -->
+
+        <div class="account-area">
+
+            <button
+                class="account-button"
+                id="account-button"
+                onclick="toggleAccountMenu()">
+
+                <div
+                    class="avatar"
+                    id="avatar">
+
+                    ?
+
+                </div>
+
+                <span id="user-name">
+                    Đăng nhập
+                </span>
+
+                <span class="arrow">
+                    ▾
+                </span>
+
+            </button>
+
+
+            <div
+                class="account-menu"
+                id="account-menu">
+
+                <div
+                    class="account-menu-user">
+
+                    <div
+                        class="avatar small"
+                        id="menu-avatar">
+
+                        ?
+
+                    </div>
+
+                    <div>
+
+                        <strong id="menu-user-name">
+                            Tài khoản
+                        </strong>
+
+                        <small id="menu-user-email">
+                            Chưa đăng nhập
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+
+                <button onclick="viewAccount()">
+                    👤 Tài khoản của tôi
+                </button>
+
+
+                <button onclick="handleAccount()">
+                    🚪 Đăng xuất
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- GIỎ HÀNG -->
+
+        <button
+            class="cart-button"
+            onclick="openCart()">
+
+            🛒
+
+            <span>Giỏ hàng</span>
+
+            <b id="cart-count">
+                0
+            </b>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section
+    class="hero"
+    id="home">
+
+    <div class="hero-content">
+
+        <p class="hero-label">
+            FRESH FOOD
+        </p>
+
+        <h1>
+              Nâng tầm chất lượng, gìn giữ vị tươi
+        </h1>
+
+        <p>
+            Rau củ, trái cây và thịt tươi được
+            tuyển chọn kỹ lưỡng mỗi ngày.
+        </p>
+
+        <button
+            class="hero-button"
+            onclick="goToCategories()">
+
+            KHÁM PHÁ SẢN PHẨM
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DANH MỤC ================= -->
+
+<section
+    class="category-section"
+    id="categories">
+
+    <div class="section-heading">
+
+        <p>DANH MỤC</p>
+
+        <h2>
+            Chọn loại sản phẩm
+        </h2>
+
+    </div>
+
+
+    <div class="categories">
+        <button
+            class="category active"
+            onclick="showCategory('sale', this)">
+
+            <img
+                src="https://i.pinimg.com/1200x/6c/69/18/6c6918ab59373b50aab554ccd91a6f7a.jpg"
+                alt="Rau củ">
+
+            <div class="category-name">
+               🔥 Khuyến mãi
+            </div>
+
+        </button>
+
+        <button
+            class="category active"
+            onclick="showCategory('vegetable', this)">
+
+            <img
+                src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80"
+                alt="Rau củ">
+
+            <div class="category-name">
+                Rau củ
+            </div>
+
+        </button>
+
+
+        <button
+            class="category"
+            onclick="showCategory('fruit', this)">
+
+            <img
+                src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=900&q=80"
+                alt="Trái cây">
+
+            <div class="category-name">
+                Trái cây
+            </div>
+
+        </button>
+
+
+        <button
+            class="category"
+            onclick="showCategory('poultry', this)">
+
+            <img
+                src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=900&q=80"
+                alt="Gia cầm">
+
+            <div class="category-name">
+                Thịt gia cầm
+            </div>
+
+        </button>
+
+
+        <button
+            class="category"
+            onclick="showCategory('beef', this)">
+
+            <img
+                src="https://images.unsplash.com/photo-1603048297172-c92544798d5a?auto=format&fit=crop&w=900&q=80"
+                alt="Gia súc">
+
+            <div class="category-name">
+                Thịt gia súc
+            </div>
+
+        </button>
+
+        <button class="category" onclick="showCategory('fish', this)">
+    <img src="https://i.pinimg.com/736x/6c/0a/ed/6c0aed9f72fd6857f8adfaad08592275.jpg">
+    <div class="category-name">Cá</div>
+</button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SẢN PHẨM ================= -->
+
+<section
+    class="product-section"
+    id="products">
+
+    <div class="product-heading">
+
+        <div>
+
+            <p>SẢN PHẨM</p>
+
+            <h2 id="category-title">
+                Rau củ
+            </h2>
+
+        </div>
+
+        <span id="product-count">
+            5 sản phẩm
+        </span>
+
+    </div>
+
+
+    <div
+        class="products"
+        id="product-list">
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section
+    class="about"
+    id="about">
+
+    <div class="about-logo">
+        ◐
+    </div>
+
+    <div class="about-content">
+
+        <p>VỀ FRESH FOOD</p>
+
+        <h2>
+            Chất lượng bắt đầu
+            <br>
+            từ những điều nhỏ nhất
+        </h2>
+
+        <span>
+            Chúng tôi lựa chọn những sản phẩm
+            tươi ngon để mang đến cho gia đình
+            bạn những bữa ăn chất lượng.
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-brand">
+
+        <div class="footer-logo">
+            ◐
+            <strong>FRESH FOOD</strong>
+        </div>
+
+        <p>
+            Nông sản tươi mỗi ngày.
+        </p>
+
+    </div>
+
+
+    <div>
+
+        <h3>Liên hệ</h3>
+
+        <p>0123 456 789</p>
+
+        <p>freshfood@gmail.com</p>
+
+        <p>TP. Hồ Chí Minh</p>
+
+    </div>
+
+
+    <div>
+
+        <h3>Theo dõi</h3>
+
+        <p>Facebook</p>
+
+        <p>Instagram</p>
+
+        <p>YouTube</p>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= OVERLAY ================= -->
+
+<div
+    class="cart-overlay"
+    id="cart-overlay"
+    onclick="closeCart()">
+</div>
+
+
+<!-- ================= GIỎ HÀNG ================= -->
+
+<div
+    class="cart-sidebar"
+    id="cart-sidebar">
+
+    <div class="cart-header">
+
+        <h2>
+            Giỏ hàng
+        </h2>
+
+        <button
+            onclick="closeCart()">
+
+            ×
+
+        </button>
+
+    </div>
+
+
+    <div
+        class="cart-items"
+        id="cart-items">
+
+        <p class="empty-cart">
+            Giỏ hàng đang trống
+        </p>
+
+    </div>
+
+
+    <div class="cart-bottom">
+
+        <div class="cart-total">
+
+            <span>
+                Tổng cộng
+            </span>
+
+            <strong id="cart-total">
+                0đ
+            </strong>
+
+        </div>
+
+
+        <button
+            class="order-button"
+            onclick="order()">
+
+            ĐẶT HÀNG
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

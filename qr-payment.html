@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanh toán QR - FreshFood</title>
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;min-height:100vh;display:flex;align-items:center;
+    justify-content:center;padding:20px;font-family:Arial,sans-serif;
+    background:
+      linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),
+      url("https://i.pinimg.com/736x/53/32/6d/53326d437cf4a58dd52940b81a53345c.jpg") center/cover fixed;
+}
+.card{
+    width:100%;max-width:760px;background:#fff;border-radius:18px;
+    padding:30px;box-shadow:0 10px 35px #0006;text-align:center;
+}
+h1{color:#27834b}
+.content{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:25px;align-items:center;margin-top:25px;
+}
+.qr-box,.timer-box{
+    background:#f4f8f3;border-radius:14px;padding:20px;
+}
+.qr-box img{width:220px;max-width:100%;height:auto}
+.timer{
+    color:#27834b;font-size:45px;font-weight:bold;margin:20px 0;
+}
+p{color:#666;line-height:1.6}
+button{
+    width:100%;padding:14px;border:0;border-radius:9px;
+    background:#27834b;color:white;font-weight:bold;
+    font-size:15px;cursor:pointer;margin-top:12px;
+}
+button:hover{background:#1d6539}
+.back{
+    display:block;margin-top:18px;color:#27834b;
+}
+.note{font-size:13px;color:#888;margin-top:18px}
+@media(max-width:600px){.content{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="card">
+    <h1>▦ THANH TOÁN BẰNG MÃ QR</h1>
+    <p>Quét mã QR bằng ứng dụng ngân hàng để thanh toán đơn hàng.</p>
+
+    <div class="content">
+        <div class="qr-box">
+            <img id="qrImage" alt="Mã QR demo thanh toán">
+            <p>Mã QR minh họa cho dự án FreshFood</p>
+        </div>
+
+        <div class="timer-box">
+            <h2>⏱ Thời gian còn lại</h2>
+            <div class="timer" id="timer">15:00</div>
+            <p id="status">Vui lòng hoàn tất trong thời gian quy định.</p>
+            <p><strong>Tổng tiền:</strong> <span id="total">0đ</span></p>
+            <button id="confirmBtn" onclick="confirmDemoPayment()">
+                XÁC NHẬN ĐÃ THANH TOÁN (MÔ PHỎNG)
+            </button>
+        </div>
+    </div>
+
+    <p class="note">
+        Đây là QR demo phục vụ bài tập website, không phải mã nhận tiền thật
+        và không tự xác minh giao dịch ngân hàng.
+    </p>
+    <button class="back-btn" onclick="location.href='checkout.html'">
+    ← QUAY LẠI THANH TOÁN
+</button>
+
+<script>
+const order = JSON.parse(localStorage.getItem("freshFoodLastOrder") || "null");
+let expiry = Number(localStorage.getItem("qrPaymentExpiry") || 0);
+let timerInterval;
+
+function money(value){
+    return Number(value || 0).toLocaleString("vi-VN") + "đ";
+}
+
+if(order){
+    document.getElementById("total").textContent = money(order.total);
+    const qrText = "FreshFood DEMO | Don hang: " +
+        (order.id || "FF") + " | Tong tien: " + (order.total || 0);
+
+    document.getElementById("qrImage").src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" +
+        encodeURIComponent(qrText);
+}
+
+if(!expiry){
+    expiry = Date.now() + 15 * 60 * 1000;
+    localStorage.setItem("qrPaymentExpiry", String(expiry));
+}
+
+function updateTimer(){
+    const remaining = expiry - Date.now();
+
+    if(remaining <= 0){
+        clearInterval(timerInterval);
+        localStorage.setItem("freshFoodPaymentStatus", "failed");
+        window.location.replace("./payment-failed.html");
+        return;
+    }
+
+    const minutes = Math.floor(remaining / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    document.getElementById("timer").textContent =
+        String(minutes).padStart(2,"0") + ":" +
+        String(seconds).padStart(2,"0");
+}
+
+function confirmDemoPayment(){
+    // Chỉ mô phỏng thao tác xác nhận, không kiểm tra giao dịch thật.
+    localStorage.setItem("freshFoodPaymentStatus", "success");
+    localStorage.removeItem("qrPaymentExpiry");
+    clearInterval(timerInterval);
+    window.location.href = "./success.html";
+}
+
+if(!order){
+    document.getElementById("status").textContent =
+        "Không tìm thấy đơn hàng. Vui lòng quay lại giỏ hàng.";
+    document.getElementById("confirmBtn").disabled = true;
+}else{
+    updateTimer();
+    timerInterval = setInterval(updateTimer, 1000);
+}
+</script>
+</body>
+<link rel="stylesheet" href="payment.css">
+</html>

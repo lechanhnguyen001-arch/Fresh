@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanh toán thất bại - FreshFood</title>
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;min-height:100vh;display:flex;align-items:center;
+    justify-content:center;padding:20px;font-family:Arial,sans-serif;
+    background:
+      linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),
+      url("https://i.pinimg.com/736x/53/32/6d/53326d437cf4a58dd52940b81a53345c.jpg") center/cover fixed;
+}
+.card{
+    width:100%;max-width:540px;background:white;border-radius:20px;
+    padding:45px 30px;text-align:center;box-shadow:0 10px 35px #0006;
+}
+.cross{
+    width:95px;height:95px;border-radius:50%;
+    background:#ffe5e3;color:#e53935;font-size:55px;
+    display:flex;align-items:center;justify-content:center;margin:auto;
+}
+h1{color:#e53935}
+p{color:#666;line-height:1.7}
+button{
+    width:100%;padding:15px;margin-top:15px;
+    background:#27834b;color:white;border:0;border-radius:9px;
+    font-size:16px;font-weight:bold;cursor:pointer;
+}
+.home{
+    display:block;margin-top:20px;color:#27834b;
+}
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="cross">×</div>
+    <h1>Thanh toán thất bại!</h1>
+    <p>Đã hết thời gian thanh toán hoặc quá trình thanh toán chưa hoàn tất.</p>
+    <p>Vui lòng thử lại để tiếp tục đặt hàng tại FreshFood.</p>
+
+    <button onclick="retryPayment()">THỬ THANH TOÁN LẠI</button>
+    <button onclick="location.href='index.html'">
+    ← QUAY LẠI TRANG CHỦ
+</button>
+    <p class="note">
+        Lưu ý: Đây là trang demo, không thực hiện giao dịch ngân hàng thật.
+    </p>
+</div>
+
+<script>
+function retryPayment(){
+    localStorage.setItem(
+        "qrPaymentExpiry",
+        String(Date.now() + 15 * 60 * 1000)
+    );
+    localStorage.setItem("freshFoodPaymentStatus", "pending");
+    window.location.href = "qr-payment.html";
+}
+</script>
+</body>
+<link rel="stylesheet" href="payment.css">
+</html>

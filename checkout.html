@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán | FreshFood</title>
+    <link rel="stylesheet" href="payment.css">
+</head>
+
+<body class="checkout-page">
+
+<main class="container">
+
+    <header class="checkout-header">
+        <div class="brand">🌿 FRESHFOOD</div>
+        <h1>THANH TOÁN ĐƠN HÀNG</h1>
+        <p>Nâng tầm chất lượng, gìn giữ vị tươi</p>
+    </header>
+
+    <form id="checkoutForm">
+
+        <div class="checkout">
+
+            <!-- CỘT BÊN TRÁI -->
+            <div class="left-column">
+
+                <!-- THÔNG TIN NHẬN HÀNG -->
+                <section class="section customer-section">
+
+                    <div class="section-heading">
+                        <span class="heading-icon">📍</span>
+                        <div>
+                            <h2>Thông tin nhận hàng</h2>
+                            <p>Vui lòng nhập thông tin giao hàng</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerName">Họ và tên</label>
+                        <input id="customerName" type="text"
+                            placeholder="Nhập họ và tên" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPhone">Số điện thoại</label>
+                        <input id="customerPhone" type="tel"
+                            placeholder="Nhập số điện thoại" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerAddress">Địa chỉ nhận hàng</label>
+                        <textarea id="customerAddress"
+                            placeholder="Nhập địa chỉ nhận hàng"
+                            required></textarea>
+                    </div>
+
+                </section>
+
+                <!-- PHƯƠNG THỨC THANH TOÁN TÁCH RIÊNG -->
+                <section class="section payment-section">
+
+                    <div class="section-heading">
+                        <span class="heading-icon">💳</span>
+                        <div>
+                            <h2>Phương thức thanh toán</h2>
+                            <p>Chọn cách thanh toán phù hợp</p>
+                        </div>
+                    </div>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment"
+                            value="cod" checked>
+                        <span class="payment-symbol">🚚</span>
+                        <span class="payment-text">
+                            <strong>Thanh toán khi nhận hàng</strong>
+                            <small>Thanh toán trực tiếp cho người giao hàng</small>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment"
+                            value="bank">
+                        <span class="payment-symbol">📱</span>
+                        <span class="payment-text">
+                            <strong>Chuyển khoản bằng mã QR</strong>
+                            <small>Quét mã QR để thực hiện thanh toán</small>
+                        </span>
+                    </label>
+
+                </section>
+
+            </div>
+
+            <!-- CỘT BÊN PHẢI: THÔNG TIN SẢN PHẨM -->
+            <section class="section order-section">
+
+                <div class="section-heading">
+                    <span class="heading-icon">🛒</span>
+                    <div>
+                        <h2>Đơn hàng của bạn</h2>
+                        <p>Kiểm tra sản phẩm trước khi xác nhận</p>
+                    </div>
+                </div>
+
+                <div id="productList" class="product-list"></div>
+
+                <div class="total">
+                    <span>Tổng thanh toán</span>
+                    <strong id="total">0đ</strong>
+                </div>
+
+                <div class="order-note">
+                    🔒 Thông tin đơn hàng được lưu trên trình duyệt.
+                </div>
+
+                <button type="submit" class="confirm-btn">
+                    XÁC NHẬN THANH TOÁN <span>→</span>
+                </button>
+
+                <p class="secure-note">
+                    FRESHFOOD · THANK YOU FOR SHOPPING
+                </p>
+
+            </section>
+
+        </div>
+    </form>
+
+    <button class="back-btn" type="button"
+        onclick="location.href='index.html'">
+        ← TIẾP TỤC MUA SẮM
+    </button>
+
+    <footer class="checkout-footer">
+        © 2026 FreshFood. Freshness in every choice.
+    </footer>
+
+</main>
+
+<script>
+const order = JSON.parse(
+    localStorage.getItem("freshFoodLastOrder") || "null"
+);
+
+const productList = document.getElementById("productList");
+
+function money(value) {
+    return Number(value || 0).toLocaleString("vi-VN") + "đ";
+}
+
+if (order) {
+    document.getElementById("total").textContent = money(order.total);
+
+    if (Array.isArray(order.items) && order.items.length) {
+
+        order.items.forEach(item => {
+
+            const quantity = Number(item.quantity || item.qty || 1);
+            const price = Number(item.price || 0);
+            const name = item.name || item.productName || "Sản phẩm";
+
+            // Lấy đường dẫn ảnh từ dữ liệu sản phẩm
+            const image =
+                item.image ||
+                item.img ||
+                item.imageUrl ||
+                "";
+
+            const row = document.createElement("div");
+            row.className = "product-item";
+
+            const info = document.createElement("div");
+            info.className = "product-info";
+
+            const thumb = document.createElement("div");
+            thumb.className = "product-thumb";
+
+          if (image) {
+    const img = document.createElement("img");
+
+    img.src = image;
+    img.alt = name;
+
+    img.onload = function() {
+        console.log("Đã tải ảnh:", name, image);
+    };
+
+    img.onerror = function() {
+        console.log("Không tải được ảnh:", name, image);
+        thumb.textContent = "Ảnh lỗi";
+    };
+
+    thumb.appendChild(img);
+} else {
+    console.log("Sản phẩm chưa có đường dẫn ảnh:", name);
+    thumb.textContent = "Chưa có ảnh";
+}
+
+            const details = document.createElement("div");
+            details.className = "product-details";
+
+            const productName = document.createElement("strong");
+            productName.textContent = name;
+
+            const qty = document.createElement("p");
+            qty.textContent = "Số lượng: " + quantity;
+
+            details.append(productName, qty);
+            info.append(thumb, details);
+
+            const priceText = document.createElement("strong");
+            priceText.className = "product-price";
+            priceText.textContent = money(price * quantity);
+
+            row.append(info, priceText);
+            productList.appendChild(row);
+        });
+
+    } else {
+        productList.textContent = "Đơn hàng chưa có sản phẩm.";
+    }
+
+} else {
+    productList.textContent =
+        "Không tìm thấy đơn hàng. Hãy quay lại giỏ hàng.";
+}
+
+// XÁC NHẬN THANH TOÁN
+document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if (!order || !Array.isArray(order.items) || !order.items.length) {
+        alert("Không tìm thấy đơn hàng. Vui lòng quay lại giỏ hàng!");
+        return;
+    }
+
+    const payment = document.querySelector(
+        'input[name="payment"]:checked'
+    );
+
+    const customer = {
+        name: document.getElementById("customerName").value.trim(),
+        phone: document.getElementById("customerPhone").value.trim(),
+        address: document.getElementById("customerAddress").value.trim(),
+        payment: payment.value
+    };
+
+    localStorage.setItem(
+        "freshFoodCustomer",
+        JSON.stringify(customer)
+    );
+
+    if (customer.payment === "cod") {
+
+        localStorage.setItem("freshFoodPaymentStatus", "success");
+        window.location.href = "./success.html";
+
+    } else {
+
+        localStorage.setItem(
+            "qrPaymentExpiry",
+            String(Date.now() + 15 * 60 * 1000)
+        );
+
+        localStorage.setItem("freshFoodPaymentStatus", "pending");
+        window.location.href = "./qr-payment.html";
+    }
+});
+</script>
+
+</body>
+</html>
